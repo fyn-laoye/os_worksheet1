@@ -1,15 +1,16 @@
 
 
-Student Name: Fiyinfoluwa Laoye.
-Student ID: 25024759
-Module:  UFCFWK-15-2 Operating Systems. 
-Architecture: x86 (32-bit)
-Toolchain: NASM (Netwide Assembler), GCC (-m32), GNU Make
+**Student Name:** Fiyinfoluwa Laoye.
+**Student ID:**25024759
+**Module:**  UFCFWK-15-2 Operating Systems.
+**Collaborators:** None (Completed individually) 
+**Architecture:** x86 (32-bit)
+**Toolchain:** NASM (Netwide Assembler), GCC (-m32), GNU Make
 
-Overview
+## Overview
 This file contains all the completed tasks for worksheet 1. The worksheet is about learning how to write basic 32-bit assembly code using NASM and then making it work alongside C programs and we use GNU Make to automate the building and compiling of the code.
 
-Prerequisites
+## Prerequisites
 
 To build and execute this project on a 64-bit Linux environment, I had to ensure all the 32-bit development libraries needed are firstly installed using:
 
