@@ -36,7 +36,7 @@ In Task 1, we implemented an assembly program that contains a function called `a
 When a function is called, the arguments are pushed onto the stack, and the return address is stored so that the program knows where to return after the function finishes executing. The assembly function then performs the required operations stores the result in the `EAX` register and returns to the function. During compilation, because GCC does not know the final memory address of the assembly function, it leaves a placeholder address in the object file and records the location that needs to be updated in the relocation table.
 
 During the linking phase, the linker combines all the object files into a single executable file. Once this is done, the linker inspects the relocation table and calculates the correct address of the assembly routine relative to the call site. It then overwrites the placeholder address with the correct address, allowing the program to successfully call the assembly function when executed.
-# File Path : os_worksheet1/screenshots/task1.png
+# File Path :![Task 1 Output](./screenshots/task1.png)
 
 # CODE SNIPPETS
 #### Key Code Snippet (`task1.asm`)
@@ -53,7 +53,7 @@ asm_main:
     popa                    ; Restore general purpose registers
     leave                   ; Teardown stack frame
     ret                     ; Return to driver.c main()
-
+```
 
 ### Task1.2 
 ### Task 1.2 – Memory Allocation & Pointer Dereferencing
@@ -61,7 +61,7 @@ asm_main:
 In Task 1.2, we explored memory organization in assembly, static data sections, and pointer dereferencing between C and NASM.
 
 We used data allocation directives such as `db`, `dw` and `dd` to allocate memory for bytes, 16-bit words and 32-bit values respectively. We also placed strings that would not change as we need it static as now we have prompts for the person behind the screen to input their values to use the `print_int` function f in other words storing them in memory in the `.rodata` section while the mutable data was stored in the `.data` section. When working with arrays and strings, we passed their memory addresses from C into assembly through the stack, accessed them using stack offsets such as `[ebp + 8]`and then loaded the addresses into registers. We then used pointer dereferencing, such as `[esi]`, to access the actual data stored in memory.
-# File Path : os_worksheet1/screenshots/task 1_2.png
+# File Path : ![Task 1.2 Output](./screenshots/task1_2.png)
 # CODE SNIPPETS
 #### Key Code Snippet (`task1_2.asm`)
 ```nasm
@@ -82,7 +82,7 @@ section .text
     mov eax, [input1]
     add eax, [input2]                       ; Add value stored at input2 memory location
     call print_int
-
+```
 
 # TASK 2 - Loops and Conditionals
 In assembly, instructions like `if`, `else`, `for` and `while` loops have to be created manually rather than being built into the language. This is done using cmp to compare two values and conditional jumps to decide what happens next. The comparison sets flags in the CPU, which the jump instructions use to determine whether to jump to a specific label. For example, `je` (jumps if the values are equal), while `jg` and `jl` jump if one value is greater or less than the other. Repeating this process allows us to create loops, where a section of code continues to run until a particular condition is met.
@@ -110,14 +110,14 @@ print_loop:
     pop ecx                                 ; Restore ECX counter
 
     loop print_loop                         ; Decrement ECX and jump if ECX != 0
-
+```
 ; Array indexing (4 bytes per 32-bit int element)
 mov eax, [array + ecx * 4]
 
 In task 2, this knowledge was applied as well. One of the tasks was to ask for an input (their name) and loop the users input. We used the `cmp` and jumps to firstly verify it was within the range of 50-100 as instruction specified. And either it displays an error message for invalid inputs or it just runs and prints the amount of times needed.
     In the second and third part of this task, we reserved memory for an array containing 100 elements and used a loop to populate it with numbers from 1 to 100, using scaled index addressing such as [array + ecx * 4] to access each element. We then used a second loop to go through the array and calculate the total, which came to 5050. We also extended the program to allow the user to enter a start and end position, checking that both values were within the range of 1 to 100. The program then looped through only the selected range of the array and calculated and outputted its sum.
-# File Path : os_worksheet1/screenshots/task2_2.png
-# File Path : os_worksheet1/screenshots/task 2_3.png
+# File Path :![Task 2.2 Output](./screenshots/task2_2.png)
+# File Path : ![Task 2.3 Output](./screenshots/task2_3.png)
 # Key Code Snippet (`task2_3.asm`)
 ```nasm
     ; --- Validate Range (1 <= Start <= End <= 100) ---
@@ -142,11 +142,11 @@ range_sum_loop:
     add edx, [array + ebx]           ; Add array element at offset EBX
     add ebx, 4                       ; Advance offset to next 32-bit double-word
     loop range_sum_loop              ; Iterate ECX times
-
+```
 
 # TASK 3 - Build Automation using Make
 To run our assembly programs, we first need to compile and link them with our C files. In Task 3, we used make to automate this process instead of having to compile and link each program individually. We created a Makefile in the root directory of our repository, which contains rules specifying all the requirements needed to run the program. Essentially, this saves time as we wont need to recompile and link for all the programs only the ones that have changed. The `all` target also ensures that the previous files are also affected by this function saving time od recompiling and linking for unchanged files and power for the user.
-
+```
 global asm_main
 extern print_int
 
@@ -159,3 +159,4 @@ asm_main:
     mov esp, ebp
     pop ebp
     ret
+```
