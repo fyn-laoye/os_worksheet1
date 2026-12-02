@@ -1,9 +1,9 @@
 # Operating Systems – Worksheet 1
 
-**Student Name:** Fiyinfoluwa Laoye.  
+**Student Name:** Fiyinfoluwa Laoye  
 **Student ID:** 25024759 <br>
 **Module:**  UFCFWK-15-2 Operating Systems. <br>
-**Collaborators:** None (Completed individually <br>) 
+**Collaborators:** None (Completed individually ) 
 **Architecture:** x86 (32-bit) <br>
 **Toolchain:** NASM (Netwide Assembler), GCC (-m32), GNU Make
 
